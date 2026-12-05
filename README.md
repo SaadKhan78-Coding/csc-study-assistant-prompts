@@ -26,8 +26,7 @@ The system prompt was developed and tested in **Google AI Studio Playground** ov
 | `system_prompt_v4.txt` | After Cycle 3: missing or unclear information (Answer Visibility rule so formatting examples can't reveal the answer) |
 | `system_prompt_v5.txt` | After Cycle 4: edge cases and session tracking. No changes were needed, so V5 is identical to V4. This is the final prompt used in Build |
 | `build-prompt.md` | Main prompt given to Google AI Studio Build to create the interface, plus the two Cycle 5 refinement prompts |
-| `csc_knowledge_base.md` | Text of the knowledge base used by the app (loaded at startup). Includes the basis-point definition added to Topic 7.03 during Cycle 3 |
-| `CSC_1-8_Section_SyllabusAnswers.pdf` | Original knowledge base: 8 sections, 27 chapters, 132 topics, with Investopedia and Canadian source links |
+| `csc_knowledge_base.md` | Text of the CSC knowledge base used by the app (8 sections, 27 chapters, 132 topics), loaded at startup. Source links are in the original PDF (workbook source [2]). Includes the basis-point definition added to Topic 7.03 during Cycle 3 |
 
 The published app loads `system_prompt_v5.txt` and `csc_knowledge_base.md` directly from this repository at startup, so the Build app uses exactly the tested prompt.
 
