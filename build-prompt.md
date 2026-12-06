@@ -112,3 +112,17 @@ These follow-up prompts were sent in Build after rerunning Playground tests thro
 > 2. Evaluate it in code with a small safe parser (no eval / new Function). Use the code result as the authoritative correct value for grading and for the "Unrounded result" and "Rounded result" lines.
 > 3. If the parsed value and the model's `correctValue` differ by more than 0.5 of the last required decimal place, or the expression cannot be parsed, discard the question and regenerate once without showing it. If the second attempt also fails, show the retry message.
 > 4. Keep everything else (layout, second-person feedback, labelled calculation lines, difficulty check) exactly as it is now.
+
+### Refinement 3 — topic variety enforced in code
+
+> Topic variety fix. A test session in Section 3 (Medium, Mixed) produced 5 questions that were all on bond coupons and current yield (three were the same current-yield calculation with new numbers). Our system prompt requires "Use the relevant supported topics throughout the selected curriculum section" and "Avoid unnecessary repetition". Please enforce this in code. Keep system_prompt_v5.txt loading exactly as it is and keep every other behaviour unchanged.
+>
+> 1. When the knowledge base loads, parse it into a topic list per section: each "### N.NN — Title" heading belongs to the most recent "# Section N" heading. Store {topicId, title, section, chapter}.
+> 2. Before each question, the app chooses the target topic in code:
+>    - Prefer topics in the selected section that have not been used yet this session, and pick from a different chapter than the previous question when one is available. Choose randomly among the eligible topics.
+>    - After a valid incorrect answer, revisit that missed topic once, at least two questions later, with a new question.
+>    - Only reuse a topic after every topic in the section has been used.
+> 3. Send the chosen topicId and title in the question request ("Write the question on Topic 10.04 — Options"). Also send the list of topics and question stems already used.
+> 4. If the returned topicId does not match the chosen topic, regenerate once. Never show a question on the wrong topic.
+> 5. Mixed format: choose the format that suits the chosen topic (definitions → multiple-choice or true-or-false, formulas → numerical), and avoid the same format three times in a row when the topic allows another one.
+> 6. Keep the topic hidden until feedback, as now. On the summary screen, also show "Topics covered: N".
